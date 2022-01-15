@@ -1,8 +1,8 @@
-Scrap job definitions are defined in a global JSON file that you specify when you install the tool (see [Installation](#Installation)).
+Scrap job definitions are defined in a global JSON file that you specify when you install the tool and run it for the first time.
 
 Inside you will find an empty JSON array (`[]`) in which you can add several objects, each one representing a definition of a scrap job. Each definition has a number of properties which are explained below.
 
-When you call the tool you can specify what definition to use. Tou can add additional options to complete or modify the definition you chose. Finally, you can also choose to launch all definitions that have enough information to be run.
+When you call the tool you can specify what definition to use. You can add additional options to complete or modify the definition you chose. Finally, you can also choose to launch all definitions that have enough information to be run.
 
 # Name (`name`)
 **REQUIRED**. The definition must have a name.
