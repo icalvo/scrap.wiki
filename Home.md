@@ -1,4 +1,3 @@
 Welcome to the scrap wiki!
 
-- [[Scrap Definition Configuration|ScrapDefinitionConfiguration]]
-- [[Command Line Documentation|CommandLineDocumentation]]
+Please head to any of the sections in the right sidebar to find documentation and extra information.
