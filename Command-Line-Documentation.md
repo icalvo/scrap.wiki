@@ -17,8 +17,9 @@ scrap /all
 
 # Introduction
 `scrap` is a command line with several verbs:
-- The modular operations `traverse`, `resources`, `download` and `markvisited`.
-- The full operation `scrap`, which is a combination of the other ones. Also it is the default one, so can omit the verb (e.g. `scrap /f` is the same as `scrap scrap /f`.
+- The configuration verbs `configure`
+- The modular verbs `traverse`, `resources`, `download` and `markvisited`.
+- The default verb `scrap`, which is a combination of the other ones. Being the default one, we can omit it (e.g. `scrap /f` is the same as `scrap scrap /f`.
 
 Let's take a first look at the modular operation so that we can understand the full operation.
 
