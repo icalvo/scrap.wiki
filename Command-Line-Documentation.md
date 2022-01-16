@@ -1,13 +1,21 @@
 # Getting started
-
-To run a job definition:
-```text
-scrap /n jobDefName
+First of all, upon first installation you must use the `config` verb to set up your system.
+```
+scrap config
 ```
 
-To run a job definition based on URL:
+This will interactively ask you for some values that are needed. Most important is the path of your **job definitions file**. It is a JSON file that you will need to fill later with your job definitions. Also a page markings database is asked. This is a file in [LiteDB](https://www.litedb.org/) format.
+
+Then you need to write at least one job definition in your job definitions file. Please head to the [[documentation|Scrap-Job-Definition-Configuration]] of this file to know how to do that.
+
+Once you have a job definition, you can run it by its name:
+```text
+scrap /n=jobDefName
+```
+
+You can also run a job definition with an URL. In this case, the [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]] will be used to match the provided URL with a specific job definition:
 ```shell
-scrap /r http://example.com/gallery/3430
+scrap /r=http://example.com/gallery/3430
 ```
 
 To run all job definitions that have defined a root URL:
