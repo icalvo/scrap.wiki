@@ -28,6 +28,14 @@ If the root URL is not given here, the definition is partial and therefore you w
 ```
 > scrap -name=defWithoutRoot -rootUrl=http://example.com/item/4033
 ```
+# URL Pattern (`urlPattern`)
+A [.NET regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions) that will be used to find a job definition when we get only get a root URL in the command line.
+
+Although you can use the full power of regular expressions, usually is more than enough to simply use the host name:
+
+```
+  "urlPattern": "example.com"
+```
 
 # Adjacency specification (`adjacencyXPath`)
 In general terms, the structure of a web site is represented by a directed graph, in which the nodes represent pages and the edges represent a link from node A to node B. We don't want to blindly follow all links in a web page because that could potentially end up walking through most of the Internet. Therefore we need to define exactly which links do we want to follow. This is known as the **adjacency function**.
