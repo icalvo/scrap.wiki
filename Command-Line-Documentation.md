@@ -21,11 +21,14 @@ scrap /all
 - The modular verbs `traverse`, `resources`, `download` and `markvisited`.
 - The default verb `scrap`, which is a combination of the other ones. Being the default one, we can omit it (e.g. `scrap /f` is the same as `scrap scrap /f`.
 
-Let's take a first look at the modular operation so that we can understand the full operation.
+All the verbs (except `configure`) ask for a [[job definition|Scrap-Job-Definition-Configuration]] (either by using its name or a root URL that can be matched to one of them by its [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]]).
 
-**`traverse`** walks through a full site following the adjacency XPath. The output is a list of URLs with all the pages, one per line.
+Let's take a first look at the modular verb so that we can understand the `scrap` verb.
 
-**`resources`** takes a list of page URLs through the standard input or the `/pipeline` parameter. For each page URL it analyzes the page using the resource XPath and outputs all the resource URLs it finds. In order to use it in further steps, it also outputs indexes of the page (as they come) and the resource (as they are found in each page).
+
+**`traverse`** walks through a full site following the [[adjacency XPath|Scrap-Job-Definition-Configuration#adjacency-specification-adjacencyxpath]]. The output is a list of URLs with all the pages, one per line.
+
+**`resources`** takes a list of page URLs through the standard input or the `/pipeline` parameter. For each page URL it analyzes the page using the [[resource XPath|Scrap-Job-Definition-Configuration#resource-specification-resourcexpath]] and outputs all the resource URLs it finds. In order to use it in further steps, it also outputs indexes of the page (as they come) and the resource (as they are found in each page).
 
 ```
 1 http://example.com/item/12 1 http://example.com/images/12/img3409.jpg
@@ -68,13 +71,13 @@ Another case would be if you have already the traversal solved, meaning that you
 Reference of the tool, taken from the help (`scrap /h`):
 ```
    scrap|s (Default): Executes a job definition from the database
-        /all                   : Starts all the job definitions with a root URL set
-        /disablemarkingvisited : Disable mark as visited
-        /disableresourcewrites : Disable writing the resource
-        /downloadalways        : Download resources even if they are already downloaded
-        /fullscan              : Navigate through already visited pages
-        /name                  : Job definition name (String)
-        /rooturl               : URL where the scrapping starts (String)
+        /a /all                     : Starts all the job definitions with a root URL set
+        /d /downloadalways          : Download resources even if they are already downloaded
+        /dmv /disablemarkingvisited : Disable mark as visited
+        /dwr /disableresourcewrites : Disable writing the resource
+        /f /fullscan                : Navigate through already visited pages
+        /n /name                    : Job definition name (String)
+        /r /rooturl                 : URL where the scrapping starts (String)
 
    traverse|t: Lists all the pages reachable with the adjacency path
         /f /fullscan : Navigate through already visited pages
@@ -97,6 +100,8 @@ Reference of the tool, taken from the help (`scrap /h`):
         /n /name     : Job definition name (String)
         /p /pipeline : Pipeline (String[])
         /r /rooturl  : URL where the scrapping starts (String)
+
+   configure|config|c: Configures the tool
 
    Global Parameters:
         /dbg|debug : Runs a debugger session at the beginning
