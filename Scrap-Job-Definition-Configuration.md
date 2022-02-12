@@ -29,7 +29,7 @@ If the root URL is not given here, the definition is partial and therefore you w
 > scrap -name=defWithoutRoot -rootUrl=http://example.com/item/4033
 ```
 # URL Pattern (`urlPattern`)
-A [.NET regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions) that will be used to find a job definition when we get only get a root URL in the command line.
+A [.NET regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions) that will be used to find a job definition when we the tool receives only a root URL in the command line.
 
 Although you can use the full power of regular expressions, usually is more than enough to simply use the host name:
 
@@ -40,10 +40,10 @@ Although you can use the full power of regular expressions, usually is more than
 # Adjacency specification (`adjacencyXPath`)
 In general terms, the structure of a web site is represented by a directed graph, in which the nodes represent pages and the edges represent a link from node A to node B. We don't want to blindly follow all links in a web page because that could potentially end up walking through most of the Internet. Therefore we need to define exactly which links do we want to follow. This is known as the **adjacency function**.
 
-In **scrap**, the adjacency function is defined with an **XPath expression**. For example, let's say that our target web site has only internal links. Then we can simply use the XPath `//a/@href`. Since the `href` attribute is the most usual, we can omit it from the XPath, e.g. `//a` would be a valid XPath.
+In **scrap**, the adjacency function is defined with an **XPath expression**. For example, let's say that our target web site has only internal links. Then we can simply use the XPath `//a/@href`.
 
 ```
- "adjacencyXPath": "(//*[@id='comicnav']//a[contains(text(), 'Previous')])[1]"
+ "adjacencyXPath": "(//*[@id='comicnav']//a[contains(text(), 'Previous')])[1]/@href"
 ```
 
 This property can be undefined. This will mean that `scrap` will not navigate anywhere and will only process the resources on the root URL.
@@ -56,6 +56,8 @@ To specify the pieces of the page that will be used as links or text, the method
 ```
  "resourceXPath": "//img/@src"
 ```
+
+We support prepending an XPath expression with `html:`, e.g. `html://*[@id='comicnav']`, which means that it will return the HTML content.
 
 # Resource repository (`resourceRepository`, `type`)
 **REQUIRED**. The resource repository is where the resources are stored. Currently there is only one type of repository, `filesystem`, that must be specified:
@@ -123,7 +125,7 @@ HTTP requests will be retried a number of times. By default it is 5 times.
 ```
 
 # Request Delay (`httpRequestDelayBetweenRetries`) 
-In order to avoid IP bans and overloading servers, it is advisable to introduce a delay between HTTP requests. Here you can set a duration in the format **d.hh:mm:ss**.
+In order to avoid IP bans and overloading servers, it is advisable to introduce a delay between HTTP requests. Here you can set a duration in the format **d.hh:mm:ss**. The default delay is 1 second.
 ```
 "httpRequestDelayBetweenRetries": "0.00:30:00"
 ```
