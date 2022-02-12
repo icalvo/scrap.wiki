@@ -32,6 +32,7 @@ scrap VERB [OPTIONS...]
 
 The available verbs are:
 - The configuration verb `configure`
+- The version verb `version`
 - The modular verbs `traverse`, `resources`, `download` and `markvisited`.
 - The default verb `scrap`, which is a combination of the other ones. Being the default one, we can omit it (e.g. instead of `scrap scrap /f` you can simply use `scrap /f`.
 
