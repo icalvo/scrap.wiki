@@ -95,8 +95,10 @@ The variables and methods available are:
 | `pageIndex` | `int`         | Index of the page in the graph traversal.       |
 | `resourceUrl` | `Uri`         | URL of the downloaded resource.                 |
 | `resourceIndex` | `int`         | Index of the resource in the page (zero-based). |
-| `uri.CleanSegments()` | `string[]`    | Gets the clean segments of an URL               |
-| `page.Content(xpath)` | `string`      | Gets a content (attribute, text or HTML)        |
+| `uri.CleanSegments()` | `string[]`    | Gets the clean segments of an URL.               |
+| `page.Content(xpath)` | `string`      | Gets the content of the first match (attribute, text or HTML). FAILS if no matches        |
+| `page.ContentOrNull(xpath)` | `string`      | Gets the content of the first match, or `null` if no matches (attribute, text or HTML)        |
+| `page.Concat(xpath)` | `string`      | Gets the concatenation of contents of all matches (attribute, text or HTML)        |
 | `page.Link(xpath)` | `Uri`         | Gets a link.                                    |
 | `page.LinkedDoc(xpath)` | `Task<Page?>` | Gets another page linked from the current one.  |
 
