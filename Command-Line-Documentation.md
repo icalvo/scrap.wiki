@@ -18,7 +18,7 @@ You can also run a job definition with an URL. In this case, the [[URL pattern|S
 scrap /r=http://example.com/gallery/3430
 ```
 
-To run all job definitions that have defined a root URL:
+To run all job definitions that have defined a root URL and have resource configuration:
 ```shell
 scrap /all
 ```
@@ -80,7 +80,37 @@ $Env:JOBDEF_NAME = "myjofdef";
 | .\scrap markvisited
 ```
 
-Another case would be if you have already the traversal solved, meaning that you have already a list of page URLs you want to scrap.
+Another example: let's imagine a webcomic that has the usual first/next/prev/last navigation links, but the root URL opens the _first_ page of the comic and not the last (most recent) one; and there is no URL that opens that last page. This prevents you to start from the most recent page and work your way into the past, which is the recommended way in order to do incremental scrap jobs.
+
+One way to solve this problem is to declare two jobs definitions: the first one is resource-less and navigates through the "last" navigation links, starting by the root URL. The second one will be the  usual job definition, with resource config, that navigates through the "prev" navigation links, and that does NOT have a root URL:
+
+```json
+  {
+    "name": "webcomic",
+    "adjacencyXPath": "XPATH OF THE 'PREV' NAVIGATION LINK",
+    "resourceXPath": "IMAGE RESOURCE PATH",
+    "resourceRepository": {
+      "type": "filesystem",
+      "rootFolder": "/downloads/webcomic",
+        "pathFragments": [
+            "resourceUrl.CleanSegments()[^1]"
+        ]
+    }
+  },
+  {
+    "name": "webcomicGetLast",
+    "rootUrl": "https://webcomic.com/",
+    "adjacencyXPath": "XPATH OF THE 'LAST' NAVIGATION LINK"
+  }
+```
+
+We can then combine both with this script:
+
+```powershell
+scrap traverse /name:webcomicGetLast `
+| Select-Object -Last 1 `
+| ForEach-Object { scrap /name:webcomic /rootUrl:$_ }
+```
 
 **`database`** provides you with two tools to manage the visited page database. `/search` will let you search by regular expression. The command shows all the visited pages that match the expression. If you add `/delete` switch, it will delete all the matches from the database.
 
@@ -118,10 +148,8 @@ Reference of the tool, taken from the help (`scrap /h`):
         /p /pipeline       : Pipeline (String[])
         /r /rooturl        : URL where the scrapping starts (String)
 
-   markvisited|m: Lists all the pages reachable with the adjacency path
-        /n /name     : Job definition name (String)
+   markvisited|m: Marks pages as visited as given by the console input
         /p /pipeline : Pipeline (String[])
-        /r /rooturl  : URL where the scrapping starts (String)
 
    database|db: Lists all the pages reachable with the adjacency path
         /d /delete : Delete results

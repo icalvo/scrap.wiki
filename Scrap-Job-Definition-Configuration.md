@@ -49,7 +49,7 @@ In **scrap**, the adjacency function is defined with an **XPath expression**. Fo
 This property can be undefined. This will mean that `scrap` will not navigate anywhere and will only process the resources on the root URL.
 
 # Resource specification (`resourceXPath`)
-**REQUIRED**. Some of the nodes we walk through will have links to the content we want, or the content itself.
+Some of the nodes we walk through will have links to the content we want, or the content itself.
 
 To specify the pieces of the page that will be used as links or text, the method is the same as before: we use an **XPath expression**. For example, let's say we are downloading all the images:
 
@@ -59,6 +59,8 @@ To specify the pieces of the page that will be used as links or text, the method
 
 We support prepending an XPath expression with `html:`, e.g. `html://*[@id='comicnav']`, which means that it will return the HTML content.
 
+This property is **REQUIRED** with verbs that need it: `scrap`, `download` and `resources`.
+
 # Resource repository (`resourceRepository`, `type`)
 **REQUIRED**. The resource repository is where the resources are stored. Currently there is only one type of repository, `filesystem`, that must be specified:
 
@@ -67,6 +69,8 @@ We support prepending an XPath expression with `html:`, e.g. `html://*[@id='comi
   "type": "filesystem"
 }
 ```
+
+This property is **REQUIRED** with verbs that need it: `scrap`, `download` and `resources`.
 
 # Filesystem resource repository
 
