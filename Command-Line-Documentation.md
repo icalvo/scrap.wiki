@@ -35,6 +35,7 @@ The available verbs are:
 - The version verb `version`
 - The modular verbs `traverse`, `resources`, `download` and `markvisited`.
 - The default verb `scrap`, which is a combination of the modular verbs. Being the default one, we can omit it (e.g. instead of `scrap scrap /f` you can simply use `scrap /f`.
+- `all`, which will execute all automatic job definitions.
 - The database management verb `database`, which lets you manage the database of visited pages (search and delete).
 
 All the verbs (except `configure` and `database`) ask for a [[job definition|Scrap-Job-Definition-Configuration]] (either by using its name or a root URL that can be matched to one of them by its [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]]).
@@ -87,6 +88,7 @@ One way to solve this problem is to declare two jobs definitions: the first one 
 ```json
   {
     "name": "webcomic",
+    "urlPattern": "webcomic.com",
     "adjacencyXPath": "XPATH OF THE 'PREV' NAVIGATION LINK",
     "resourceXPath": "IMAGE RESOURCE PATH",
     "resourceRepository": {
@@ -107,10 +109,14 @@ One way to solve this problem is to declare two jobs definitions: the first one 
 We can then combine both with this script:
 
 ```powershell
-scrap traverse /name:webcomicGetLast `
+scrap traverse /name:webcomicGetLast /fullscan `
 | Select-Object -Last 1 `
-| ForEach-Object { scrap /name:webcomic /rootUrl:$_ }
+| ForEach-Object { scrap /rootUrl:$_ }
 ```
+
+Notice `/fullscan` (since we must always traverse the main page, therefore we must ignore our visited page database), and also that we can omit the `/name` in the latest call thanks to the `urlPattern` that is set in the `webcomic` definition.
+
+**`all`** lets you execute all automatic job definitions. An automatic job definition must have in itself all that is necessary to execute, that is: a `rootUrl` and a resource configuration (`resourceXPath` and `resourceRepository`).
 
 **`database`** provides you with two tools to manage the visited page database. `/search` will let you search by regular expression. The command shows all the visited pages that match the expression. If you add `/delete` switch, it will delete all the matches from the database.
 
