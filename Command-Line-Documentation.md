@@ -31,14 +31,15 @@ scrap VERB [OPTIONS...]
 ```
 
 The available verbs are:
-- The configuration verb `configure`
+- The configuration verbs `configure` and `showconfig`
 - The version verb `version`
 - The modular verbs `traverse`, `resources`, `download` and `markvisited`.
 - The default verb `scrap`, which is a combination of the modular verbs. Being the default one, we can omit it (e.g. instead of `scrap scrap /f` you can simply use `scrap /f`.
 - `all`, which will execute all automatic job definitions.
+- The visited page management verbs `searchvisited` and `deletevisited`, which lets you manage the database of visited pages.
 - The database management verb `database`, which lets you manage the database of visited pages (search and delete).
 
-All the verbs (except `configure` and `database`) ask for a [[job definition|Scrap-Job-Definition-Configuration]] (either by using its name or a root URL that can be matched to one of them by its [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]]).
+Some verbs (`scrap`, `all`, `traverse`, `resources`, `download`) ask for a [[job definition|Scrap-Job-Definition-Configuration]] (either by using its name or a root URL that can be matched to one of them by its [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]]).
 
 Let's take a first look at the modular verbs so that we can understand the `scrap` verb.
 
@@ -60,7 +61,7 @@ Let's take a first look at the modular verbs so that we can understand the `scra
 
 Having these modular operations we can understand better what the default verb `scrap` does. We can even rebuild the `scrap` functionality using the modular operations and shell piping:
 ```powershell
-$Env:JOBDEF_NAME = "myjofdef";
+$Env:Scrap_JobDefinition__DefaultName = "myjofdef";
 scrap traverse `
 | %{
     $_ | scrap resources | scrap download;
@@ -74,7 +75,7 @@ Being a combination of the other operations, `scrap` accepts all the parameters 
 The modular operations can be useful by themselves. You may be interested just in traversing a site and getting the page URLs. You can in fact pipe `traverse` with `download` if you want to download the HTML files of a site.
 
 ```powershell
-$Env:JOBDEF_NAME = "myjofdef";
+$Env:Scrap_JobDefinition__DefaultName = "myjofdef";
 .\scrap traverse `
 | %{ "1 $_ 1 $_" } `
 | .\scrap download `
@@ -118,12 +119,17 @@ Notice `/fullscan` (since we must always traverse the main page, therefore we mu
 
 **`all`** lets you execute all automatic job definitions. An automatic job definition must have in itself all that is necessary to execute, that is: a `rootUrl` and a resource configuration (`resourceXPath` and `resourceRepository`).
 
-**`database`** provides you with two tools to manage the visited page database. `/search` will let you search by regular expression. The command shows all the visited pages that match the expression. If you add `/delete` switch, it will delete all the matches from the database.
+**`searchvisited`** will let you search by regular expression. The command shows all the visited pages that match the expression.
+
+**`deletevisited`** does the same as `searchvisited` but it also deletes all the matches from the database.
 
 The following example shows and deletes all pages that contain the string "4309":
 ```powershell
-scrap db /s:4309 /d
+scrap dv /s:4309
 ```
+**`configure`** lets you configure the application, either interactively (no parameters), or modifying one configuration key with `/key` and `/value`.
+
+**`showconfig`** shows all the configuration keys.
 
 # Reference
 Reference of the tool, taken from the help (`scrap /h`):
@@ -145,25 +151,29 @@ Reference of the tool, taken from the help (`scrap /h`):
    resources|r: Lists all the resources available in pages provided by console input
         /n /name             : Job definition name (String)
         /o /onlyresourcelink : Output only the resource link instead of the format expected by 'scrap download'
-        /p /pipeline         : Pipeline (String[])
+        /p /pageurls         : Page URLs [pipeline] (String[])
         /r /rooturl          : URL where the scrapping starts (String)
 
    download|d: Downloads resources as given by the console input
-        /d /downloadalways : Download resources even if they are already downloaded
-        /n /name           : Job definition name (String)
-        /p /pipeline       : Pipeline (String[])
-        /r /rooturl        : URL where the scrapping starts (String)
+        /downloadalways : Download resources even if they are already downloaded
+        /name           : Job definition name (String)
+        /resourceurls   : Resource URLs to download [pipeline] (String[])
+        /rooturl        : URL where the scrapping starts (String)
 
-   markvisited|m: Marks pages as visited as given by the console input
-        /p /pipeline : Pipeline (String[])
+   markvisited|mv|m: Adds a visited page
+        /u /url : URL [pipeline] (String[])
 
-   database|db: Lists all the pages reachable with the adjacency path
-        /d /delete : Delete results
-        /s /search : Search with Regular Expression (String)
+   searchvisited|sv: Searches visited pages
+        /s /search : Search with Regular Expression [pipeline] (String)
+
+   deletevisited|dv: Searches and removes visited pages
+        /s /search : Search with Regular Expression [pipeline] (String)
 
    configure|config|c: Configures the tool
         /k /key   : (String)
         /v /value : (String)
+
+   showconfig|sc: Show configuration
 
    version|v: Show version
 
