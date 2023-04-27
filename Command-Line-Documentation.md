@@ -41,7 +41,13 @@ Once you have a job definition, you can run it by its name:
 scrap jobDefName
 ```
 
-You can also run a job definition with an URL. In this case, the [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]] will be used to match the provided URL with a specific job definition:
+If you have a job definition with the same name as some of the command line verbs (e.g. `traverse`), you can use the `--name` option:
+
+```text
+scrap --name option
+```
+
+You can also run a job definition with a URL. In this case, the [[URL pattern|Scrap-Job-Definition-Configuration#url-pattern-urlpattern]] will be used to match the provided URL with a specific job definition:
 ```shell
 scrap http://example.com/gallery/3430
 ```
@@ -62,7 +68,7 @@ The available verbs are:
 - The configuration verbs `configure` and `showconfig`
 - The version verb `version`
 - The modular verbs `traverse`, `resources`, `download` and `markvisited`.
-- The default verb `scrap`, which is a combination of the modular verbs. Being the default one, we can omit it (e.g. instead of `scrap scrap ...` you can simply use `scrap ...`.
+- The default verb `scrap`, which is a combination of the modular verbs. Being the default one, we can omit it (e.g. instead of `scrap scrap ...` you can simply use `scrap ...`)
 - `all`, which will execute all automatic job definitions.
 - The visited page management verb `visited` which lets you manage the database of visited pages.
 
@@ -72,7 +78,7 @@ Let's take a first look at the modular verbs so that we can understand the `scra
 
 **`traverse`** walks through the pages of a full site following the [[adjacency XPath|Scrap-Job-Definition-Configuration#adjacency-specification-adjacencyxpath]]. The output is a **list of page URLs**, one per line.
 
-**`resources`** takes a list of page URLs through the standard input or the `--pageurls` parameter. For each page URL it analyzes the page using the [[resource XPath|Scrap-Job-Definition-Configuration#resource-specification-resourcexpath]] and outputs all the resource URLs it finds. In order to use it in further steps, it also outputs indexes of the page (as they come) and the resource (as they are found in each page).
+**`resources`** takes a list of page URLs through the standard input or the `--urls` parameter. For each page URL it analyzes the page using the [[resource XPath|Scrap-Job-Definition-Configuration#resource-specification-resourcexpath]] and outputs all the resource URLs it finds. In order to use it in further steps, it also outputs indexes of the page (as they come) and the resource (as they are found in each page).
 
 ```
 1 http://example.com/item/12 1 http://example.com/images/12/img3409.jpg
@@ -82,7 +88,7 @@ Let's take a first look at the modular verbs so that we can understand the `scra
 2 http://example.com/item/13 2 http://example.com/images/13/img888.jpg
 ```
 
-**`download`** takes an input like the one generated with `resources` (also through stdin or the `--resourceurls` parameter), and downloads it to the configured resource repository.
+**`download`** takes an input like the one generated with `resources` (also through stdin or the `--urls` parameter), and downloads it to the configured resource repository.
 
 **`markasvisited`** takes a page URL and marks it as visited in the page markings database.
 
@@ -155,13 +161,79 @@ The following example shows and deletes all pages that contain the string "4309"
 scrap v .*4309.* delete
 ```
 
-**`configure`** lets you configure the application, either interactively (no parameters), or modifying one configuration key with the `<key>` and `<value>` arguments.
+**`configure`** lets you configure the application, either interactively (no parameters), or modifying one configuration key with the `KEY` and `VALUE` values.
 
 **`showconfig`** shows all the configuration keys.
 
 # Reference
 Reference of the tool, taken from the help:
 ```
+  scrap                        (Default Verb) Executes a job definition
+
+  -f, --fullscan                        Navigate through already visited pages
+  -a, --downloadAlways                  Download resources even if they are already downloaded
+  -m, --disableMarkingVisited, --dmv    Disable mark as visited
+  -r, --disableResourceWrite, --drw     Download resources even if they are already downloaded
+  -n, --name                            Job definition name
+  -r, --rooturl                         Root URL
+  -v, --verbose                         Verbose output
+
+  JOBDEF_OR_ROOT_URL (pos. 0)           Job definition name or root URL
+
+  all                          Executes all job definitions with a root URL
+
+  -f, --fullscan                        Navigate through already visited pages
+  -a, --downloadAlways                  Download resources even if they are already downloaded
+  -m, --disableMarkingVisited, --dmv    Disable mark as visited
+  -w, --disableResourceWrite, --drw     Download resources even if they are already downloaded
+  -v, --verbose                         Verbose output
+
+  configure, c, cfg, config    Configures the tool
+
+  -v, --verbose     Verbose output
+  KEY (pos. 0)      Config key (e.g. Scrap:BaseRootFolder)
+  VALUE (pos. 1)    Value for the key
+
+
+  deletevisited, dv            Searches and removes visited pages
+
+  -v, --verbose      Verbose output
+  SEARCH (pos. 0)
+
+  download, d                  Downloads resources as given by the console input
+
+  --downloadalways               Download resources even if they are already downloaded
+  -u, --urls                     Resource URLs to download [PIPELINE]
+  -n, --name                     Job definition name
+  -r, --rooturl                  Root URL
+  -v, --verbose                  Verbose output
+  JOBDEF_OR_ROOT_URL (pos. 0)    Job definition name or root URL
+
+  resources, r                 Lists all the resources available in pages provided by console input
+
+  -u, --urls                     Page URLs [PIPELINE]
+  --onlyResourceLink             Output only the resource link instead of the format expected by 'scrap download'
+  -n, --name                     Job definition name
+  -r, --rooturl                  Root URL
+  -v, --verbose                  Verbose output
+  JOBDEF_OR_ROOT_URL (pos. 0)    Job definition name or root URL
+
+  searchvisited, sv            Searches visited pages
+
+-v, --verbose      Verbose output
+  SEARCH (pos. 0)    Regular expression to search
+
+  traverse, t                  Lists all the pages reachable with the adjacency path
+
+  -n, --name                     Job definition name
+  -r, --rooturl                  Root URL
+  -v, --verbose                  Verbose output
+  -f, --fullscan                 Navigate through already visited pages
+  JOBDEF_OR_ROOT_URL (pos. 0)    Job definition name or root URL
+
+  help                         Display more information on a specific command.
+  version                      Display version information.
+
    scrap (Default): Executes a job definition from the database
         /a /all                     : Starts all the job definitions with a root URL set
         /d /downloadalways          : Download resources even if they are already downloaded
