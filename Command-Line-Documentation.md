@@ -148,6 +148,12 @@ scrap traverse webcomicGetLast --fullscan `
 | ForEach-Object { scrap $_ }
 ```
 
+or, abbreviated:
+```powershell
+scrap t webcomicGetLast -f | select -l 1 | % { scrap $_ }
+```
+
+
 Notice `--fullscan` (since we must always traverse the main page, therefore we must ignore our visited page database), and also that we can simply use the URL in the latest call thanks to the `urlPattern` that is set in the `webcomic` site.
 
 **`all`** lets you execute all automatic sites. An automatic site must have in itself all that is necessary to execute, that is: a `rootUrl` and a resource configuration (`resourceXPath` and `resourceRepository`).
