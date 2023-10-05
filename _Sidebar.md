@@ -1,2 +1,2 @@
-- [[Scrap Definition Configuration|Scrap-Job-Definition-Configuration]]
+- [[Scrap Sites Configuration|Scrap-Sites-Configuration]]
 - [[Command Line Documentation|Command-Line-Documentation]]
