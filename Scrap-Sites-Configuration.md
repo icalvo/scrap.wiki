@@ -1,6 +1,6 @@
-Scrap job definitions are defined in a global JSON file that you specify when you install the tool and run it for the first time.
+Scrap site definitions are defined in a global JSON file that you specify when you install the tool and run it for the first time.
 
-Inside you will find an empty JSON array (`[]`) in which you can add several objects, each one representing a definition of a scrap job. Each definition has a number of properties which are explained below.
+Inside you will find an empty JSON array (`[]`) in which you can add several objects, each one representing a definition of a scrap site. Each definition has a number of properties which are explained below.
 
 When you call the tool you can specify what definition to use. You can add additional options to complete or modify the definition you chose. Finally, you can also choose to launch all definitions that have enough information to be run.
 
@@ -11,10 +11,10 @@ When you call the tool you can specify what definition to use. You can add addit
 "name": "example"
 ```
 
-You can start a job using its name:
+You can start a scrapping a site using its name:
 
 ```
-> scrap -name=example 
+> scrap example 
 ```
 
 # Root URL (`rootUrl`)
@@ -26,8 +26,9 @@ A scraping process starts with some URL.
 If the root URL is not given here, the definition is partial and therefore you will need to provide it in the command line:
 
 ```
-> scrap -name=defWithoutRoot -rootUrl=http://example.com/item/4033
+> scrap defWithoutRoot --rootUrl=https://example.com/item/4033
 ```
+
 # URL Pattern (`urlPattern`)
 A [.NET regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions) that will be used to find a job definition when we the tool receives only a root URL in the command line.
 
@@ -35,6 +36,12 @@ Although you can use the full power of regular expressions, usually is more than
 
 ```
   "urlPattern": "example.com"
+```
+
+When a URL pattern is in place, you can start scrapping just with an URL that matches the pattern:
+
+```
+> scrap https://example.com/item/4033
 ```
 
 # Adjacency specification (`adjacencyXPath`)
@@ -46,7 +53,7 @@ In **scrap**, the adjacency function is defined with an **XPath expression**. Fo
  "adjacencyXPath": "(//*[@id='comicnav']//a[contains(text(), 'Previous')])[1]/@href"
 ```
 
-This property can be undefined. This will mean that `scrap` will not navigate anywhere and will only process the resources on the root URL.
+If you omit this property, `scrap` will not navigate anywhere and will only process the resources on the root URL.
 
 # Resource specification (`resourceXPath`)
 Some of the nodes we walk through will have links to the content we want, or the content itself.
@@ -70,7 +77,7 @@ This property is **REQUIRED** with verbs that need it: `scrap`, `download` and `
 }
 ```
 
-This property is **REQUIRED** with verbs that need it: `scrap`, `download` and `resources`.
+This property is **REQUIRED** with verbs that need it: `scrap`, `all`, `download` and `resources`.
 
 # Filesystem resource repository
 
@@ -82,7 +89,7 @@ When we have resource links, we download them and store them in a folder. Theref
 
 This is done by specifying a number of **path fragments**. Each fragment can return a **single string** or an **array of strings** which will then be path-concatenated. If some of these strings is null or empty, it will be discarded.
 
-Each fragment is specified with a full C# expression. This expression will have at its disposal several context and global variables, and also a number of standard namespaces in order to be able to use standard functions, and some extension methods that come with `scrap`. Let's first see an example:
+Each fragment is specified with a full C# expression. This expression will have at its disposal several context and global variables, and also a number of standard namespaces in order to be able to use standard functions, and finally some extension methods that come with `scrap`. Let's first see an example:
 
 ```csharp
 resourceUrl.CleanSegments()[^1]
